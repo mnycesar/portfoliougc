@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>César Maunoury - Portfolio UGC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ugc: {
+                            blue: '#00AEEF',
+                            dark: '#050914',
+                            card: '#0a1021'
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'shine': 'shine 6s linear infinite',
+                    },
+                    keyframes: {
+                        shine: {
+                            'to': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #050914;
+            color: #e2e8f0;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00AEEF;
+        }
+
+        /* Utilities */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+        }
+        
+        .interactive-card {
+            transition: all 0.3s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(3rem);
+            transition: all 1s ease-out;
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grain Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            mix-blend-mode: overlay;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Grain Effect -->
+    <div class="grain-overlay">
+        <svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'>
+            <filter id='noiseFilter'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' /></filter>
+            <rect width='100%' height='100%' filter='url(#noiseFilter)' />
+        </svg>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-ugc-blue z-[1000] w-0"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-500 bg-transparent py-8">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-extrabold tracking-widest uppercase text-white hover:text-ugc-blue transition-colors cursor-pointer">
+                CÉSAR<span class="text-ugc-blue">.</span>
+            </div>
+            <div class="hidden md:flex space-x-12 text-xs font-bold tracking-[0.15em] text-slate-400 uppercase">
+                <a href="#vision" class="hover:text-white transition-colors relative group py-2">
+                    Vision <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#objectifs" class="hover:text-white transition-colors relative group py-2">
+                    Objectifs <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#passions" class="hover:text-white transition-colors relative group py-2">
+                    Passions <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#competences" class="hover:text-white transition-colors relative group py-2">
+                    Compétences <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#parcours" class="hover:text-white transition-colors relative group py-2">
+                    Parcours <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="text-ugc-blue hover:text-white transition-colors relative group py-2">
+                    Contact <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-ugc-blue transition-all group-hover:w-full"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen flex flex-col justify-center items-center text-center px-4 z-10 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-ugc-blue/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900/10 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+
+        <div class="reveal-section">
+            <div class="inline-block px-5 py-2 mb-8 border border-ugc-blue/30 rounded-full bg-ugc-blue/5 backdrop-blur-sm animate-bounce-slow">
+                <span class="text-ugc-blue text-xs font-bold tracking-widest uppercase">
+                    Candidature Alternance • Marketing • Rentrée 2026
+                </span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black text-white mb-8 tracking-tighter leading-tight relative z-20">
+                MARKETING <span class="text-stroke text-transparent stroke-white/20">&</span> <br />
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-ugc-blue to-white bg-[length:200%_auto] animate-shine">
+                    EXPÉRIENCE SPECTATEUR
+                </span>
+            </h1>
+            
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-300 font-light leading-loose mb-12 relative z-20">
+                Étudiant en Master à l'EM Normandie, je souhaite mettre ma rigueur et ma passion au service d'un groupe qui place la salle au cœur de l'émotion.
+                <br class="hidden md:block mt-4"/>
+                <span class="text-white italic font-normal">Mon ambition : apprendre et contribuer à faire vivre le cinéma au quotidien.</span>
+            </p>
+
+            <div class="magnetic-btn inline-block">
+                <a href="#vision" class="group relative px-10 py-5 bg-ugc-blue text-white font-bold rounded-full overflow-hidden transition-all shadow-[0_0_20px_rgba(0,174,239,0.3)] hover:shadow-[0_0_40px_rgba(0,174,239,0.5)] hover:-translate-y-1 flex items-center justify-center">
+                    <span class="relative z-10 flex items-center gap-3 tracking-wide">
+                        DÉCOUVRIR MON PROFIL
+                        <i data-lucide="chevron-down" class="group-hover:translate-y-1 transition-transform w-5 h-5"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 animate-bounce text-slate-600">
+            <i data-lucide="mouse-pointer-2" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- VISION -->
+    <section id="vision" class="py-32 px-6 bg-[#080d1c] relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 text-[25vw] font-black text-white/[0.015] leading-none pointer-events-none select-none rotate-12">
+            VISION
+        </div>
+
+        <div class="max-w-5xl mx-auto relative z-10 text-center md:text-left reveal-section">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+               <div class="md:w-1/3 flex justify-center">
+                 <div class="tilt-card p-10 bg-[#050914] rounded-full border border-ugc-blue/20 shadow-2xl">
+                    <i data-lucide="film" class="text-ugc-blue w-20 h-20"></i>
+                 </div>
+               </div>
+               <div class="md:w-2/3">
+                  <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 leading-snug">
+                    Ma vision du marketing cinéma
+                  </h2>
+                  <div class="space-y-6 text-lg text-slate-300 font-light leading-loose">
+                    <p>
+                      Je suis attiré par un marketing concret, lisible et orienté expérience. Ce qui m’intéresse particulièrement chez <strong class="text-white font-medium">UGC</strong>, c’est votre capacité à valoriser l’expérience en salle et à créer un lien durable avec les spectateurs.
+                    </p>
+                    <p>
+                       UGC incarne pour moi une vision du cinéma exigeante et accessible, où chaque détail compte : de la programmation à l’accueil.
+                    </p>
+                  </div>
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBJECTIFS -->
+    <section id="objectifs" class="py-32 px-6 bg-[#050914]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 reveal-section">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">MON OBJECTIF EN ALTERNANCE</h2>
+                <div class="h-1.5 w-20 bg-ugc-blue mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Card 1 -->
+                <div class="reveal-section h-full">
+                    <div class="tilt-card h-full p-12 bg-ugc-card border border-white/5 rounded-3xl group relative overflow-hidden hover:border-ugc-blue/30">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <i data-lucide="lightbulb" class="w-36 h-36"></i>
+                        </div>
+                        <div class="flex items-center gap-5 mb-8 relative z-10">
+                            <div class="p-4 bg-ugc-blue/10 rounded-2xl text-ugc-blue">
+                                <i data-lucide="lightbulb" class="w-9 h-9"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Ce que je souhaite apprendre</h3>
+                        </div>
+                        <ul class="space-y-6 relative z-10">
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <span class="mt-2.5 w-2 h-2 bg-ugc-blue rounded-full shrink-0"></span>
+                                Le marketing appliqué à l’exploitation cinématographique
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <span class="mt-2.5 w-2 h-2 bg-ugc-blue rounded-full shrink-0"></span>
+                                Les stratégies de fidélisation et d’animation
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <span class="mt-2.5 w-2 h-2 bg-ugc-blue rounded-full shrink-0"></span>
+                                La mise en valeur des films et événements
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal-section h-full" style="transition-delay: 200ms;">
+                    <div class="tilt-card h-full p-12 bg-ugc-card border border-white/5 rounded-3xl group relative overflow-hidden hover:border-ugc-blue/30">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <i data-lucide="briefcase" class="w-36 h-36"></i>
+                        </div>
+                        <div class="flex items-center gap-5 mb-8 relative z-10">
+                           <div class="p-4 bg-ugc-blue/10 rounded-2xl text-ugc-blue">
+                                <i data-lucide="briefcase" class="w-9 h-9"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Ce que je peux apporter</h3>
+                        </div>
+                        <ul class="space-y-6 relative z-10">
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <i data-lucide="check" class="mt-1 text-ugc-blue shrink-0 w-6 h-6"></i>
+                                Rigueur opérationnelle et organisationnelle
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <i data-lucide="check" class="mt-1 text-ugc-blue shrink-0 w-6 h-6"></i>
+                                Sens du détail et expérience client (VIP & Assurance)
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <i data-lucide="check" class="mt-1 text-ugc-blue shrink-0 w-6 h-6"></i>
+                                Curiosité pour les comportements spectateurs
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300 text-lg leading-relaxed">
+                                <i data-lucide="check" class="mt-1 text-ugc-blue shrink-0 w-6 h-6"></i>
+                                Implication constante et fiable
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASSIONS -->
+    <section id="passions" class="py-32 px-6 bg-[#080d1c]">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal-section mb-16 flex items-end justify-between border-b border-white/5 pb-8">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">PASSIONS & INTÉRÊTS</h2>
+                    <p class="text-slate-400 text-lg">Comment mes passions nourrissent ma rigueur.</p>
+                </div>
+                <i data-lucide="arrow-right" class="text-ugc-blue w-8 h-8 animate-pulse hidden md:block"></i>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10 h-auto md:h-[550px]">
+                <!-- CINEMA -->
+                <div class="reveal-section h-[450px] md:h-full">
+                    <div class="tilt-card relative h-full rounded-3xl overflow-hidden group border border-white/5 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=800" alt="Salle de Cinéma" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/90 to-transparent opacity-95"></div>
+                        <div class="absolute inset-0 p-10 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            <i data-lucide="film" class="text-white mb-6 w-12 h-12 group-hover:text-ugc-blue transition-colors"></i>
+                            <h3 class="text-3xl font-bold text-white mb-4">CINÉMA</h3>
+                            <p class="text-slate-300 text-base leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Le cinéma est au cœur de mon projet. Je m’intéresse à la manière dont un film est présenté et à l'expérience vécue par le public.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TENNIS -->
+                <div class="reveal-section h-[450px] md:h-full" style="transition-delay: 200ms;">
+                    <div class="tilt-card relative h-full rounded-3xl overflow-hidden group border border-white/5 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&q=80&w=800" alt="Tennis" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/90 to-transparent opacity-95"></div>
+                        <div class="absolute inset-0 p-10 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            <i data-lucide="trophy" class="text-ugc-blue mb-6 w-12 h-12"></i>
+                            <h3 class="text-3xl font-bold text-white mb-4">TENNIS</h3>
+                            <p class="text-slate-300 text-base leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Discipline, régularité et gestion de la pression. Des qualités essentielles lors des temps forts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ECHECS -->
+                <div class="reveal-section h-[450px] md:h-full" style="transition-delay: 400ms;">
+                    <div class="tilt-card relative h-full rounded-3xl overflow-hidden group border border-white/5 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&q=80&w=800" alt="Echecs" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/90 to-transparent opacity-95"></div>
+                        <div class="absolute inset-0 p-10 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            <i data-lucide="star" class="text-ugc-blue mb-6 w-12 h-12"></i>
+                            <h3 class="text-3xl font-bold text-white mb-4">ÉCHECS</h3>
+                            <p class="text-slate-300 text-base leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Stratégie et anticipation. Penser chaque action marketing selon son impact à long terme.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section id="competences" class="py-32 px-6 bg-[#050914]">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 reveal-section">
+                <h2 class="text-3xl font-bold text-white mb-2">COMPÉTENCES</h2>
+                <div class="h-1.5 w-16 bg-ugc-blue rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Marketing -->
+                <div class="reveal-section">
+                    <div class="tilt-card bg-ugc-card p-8 rounded-2xl border-t-4 border-ugc-blue h-full hover:bg-[#0d1425] transition-colors shadow-lg">
+                        <div class="mb-6 text-ugc-blue p-4 bg-ugc-blue/10 rounded-xl w-fit">
+                            <i data-lucide="users" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-6">Marketing & Analyse</h3>
+                        <ul class="space-y-4 text-sm text-slate-400 font-medium">
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Analyse comportements</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Positionnement</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Expérience spectateur</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Structuration d’idées</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Création -->
+                <div class="reveal-section" style="transition-delay: 100ms;">
+                    <div class="tilt-card bg-ugc-card p-8 rounded-2xl border-t-4 border-ugc-blue h-full hover:bg-[#0d1425] transition-colors shadow-lg">
+                        <div class="mb-6 text-ugc-blue p-4 bg-ugc-blue/10 rounded-xl w-fit">
+                            <i data-lucide="pen-tool" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-6">Création & Contenu</h3>
+                        <ul class="space-y-4 text-sm text-slate-400 font-medium">
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Storytelling</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Supports visuels</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Contenus culturels</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="reveal-section" style="transition-delay: 200ms;">
+                    <div class="tilt-card bg-ugc-card p-8 rounded-2xl border-t-4 border-ugc-blue h-full hover:bg-[#0d1425] transition-colors shadow-lg">
+                        <div class="mb-6 text-ugc-blue p-4 bg-ugc-blue/10 rounded-xl w-fit">
+                            <i data-lucide="heart" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-6">Soft Skills</h3>
+                        <ul class="space-y-4 text-sm text-slate-400 font-medium">
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Rigueur & Adaptabilité</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Esprit d’équipe</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Réactivité</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Relationnel</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Outils -->
+                <div class="reveal-section" style="transition-delay: 300ms;">
+                    <div class="tilt-card bg-ugc-card p-8 rounded-2xl border-t-4 border-ugc-blue h-full hover:bg-[#0d1425] transition-colors shadow-lg">
+                        <div class="mb-6 text-ugc-blue p-4 bg-ugc-blue/10 rounded-xl w-fit">
+                            <i data-lucide="brain-circuit" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-6">Outils & Tech</h3>
+                        <ul class="space-y-4 text-sm text-slate-400 font-medium">
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Canva & Pack Office</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Reporting données</li>
+                            <li class="hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 bg-ugc-blue/50 rounded-full"></span>Intelligence Artificielle</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MON REGARD -->
+    <section class="py-32 px-6 bg-[#080d1c] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="reveal-section text-center mb-20">
+                <div class="inline-flex justify-center items-center p-5 bg-ugc-blue/10 rounded-full mb-8 ring-1 ring-ugc-blue/30 animate-pulse">
+                    <i data-lucide="eye" class="text-ugc-blue w-12 h-12"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-8">MON REGARD : L'ATOUT EXPÉRIENCE</h2>
+                <p class="text-xl text-slate-300 max-w-4xl mx-auto leading-loose">
+                   En tant que spectateur fidèle, je vis le cinéma comme vos clients. <br/>
+                   <span class="text-ugc-blue font-medium">Cette double posture me permet de détecter les leviers d'amélioration invisibles dans les simples rapports chiffrés.</span>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Point 1 -->
+                <div class="reveal-section">
+                    <div class="tilt-card bg-[#050914] p-10 rounded-3xl border border-white/5 group hover:border-ugc-blue/30">
+                        <span class="text-7xl font-black text-white/5 absolute top-4 right-6 group-hover:text-ugc-blue/10 transition-colors select-none">01</span>
+                        <h3 class="text-2xl font-bold text-white mb-6 relative z-10 group-hover:text-ugc-blue transition-colors">L'Accueil & Le Parcours</h3>
+                        <div class="h-1.5 w-16 bg-ugc-blue mb-8 rounded-full"></div>
+                        <p class="text-slate-400 leading-loose text-base relative z-10">Je suis obsédé par la fluidité du parcours : de la réservation mobile à l'installation en salle.</p>
+                    </div>
+                </div>
+                <!-- Point 2 -->
+                <div class="reveal-section">
+                    <div class="tilt-card bg-[#050914] p-10 rounded-3xl border border-white/5 group hover:border-ugc-blue/30">
+                        <span class="text-7xl font-black text-white/5 absolute top-4 right-6 group-hover:text-ugc-blue/10 transition-colors select-none">02</span>
+                        <h3 class="text-2xl font-bold text-white mb-6 relative z-10 group-hover:text-ugc-blue transition-colors">La Lisibilité de l'Offre</h3>
+                        <div class="h-1.5 w-16 bg-ugc-blue mb-8 rounded-full"></div>
+                        <p class="text-slate-400 leading-loose text-base relative z-10">Simplifier l'accès à l'information pour transformer l'hésitation en coup de cœur instantané.</p>
+                    </div>
+                </div>
+                <!-- Point 3 -->
+                <div class="reveal-section">
+                    <div class="tilt-card bg-[#050914] p-10 rounded-3xl border border-white/5 group hover:border-ugc-blue/30">
+                        <span class="text-7xl font-black text-white/5 absolute top-4 right-6 group-hover:text-ugc-blue/10 transition-colors select-none">03</span>
+                        <h3 class="text-2xl font-bold text-white mb-6 relative z-10 group-hover:text-ugc-blue transition-colors">Cohérence 360°</h3>
+                        <div class="h-1.5 w-16 bg-ugc-blue mb-8 rounded-full"></div>
+                        <p class="text-slate-400 leading-loose text-base relative z-10">Je m'assure que l'expérience vécue en salle soit le miroir exact des promesses digitales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="py-32 px-6 bg-[#050914]">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal-section mb-20">
+                <h2 class="text-3xl font-bold text-white mb-4">EXPÉRIENCES PROFESSIONNELLES</h2>
+            </div>
+
+            <div class="relative border-l border-white/10 ml-4 space-y-16">
+                <!-- Exp 1 -->
+                <div class="reveal-section relative pl-12 md:pl-16 group cursor-default">
+                    <div class="absolute -left-[6px] top-2.5 w-3 h-3 rounded-full bg-[#050914] border-2 border-ugc-blue group-hover:scale-150 group-hover:bg-ugc-blue transition-all duration-300 shadow-[0_0_10px_rgba(0,174,239,0.5)]"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-3 mb-3">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-ugc-blue transition-colors">Accueil VIP</h3>
+                        <span class="text-slate-500 font-medium text-sm hidden sm:inline">•</span>
+                        <span class="text-slate-400 text-base font-medium uppercase tracking-wide">Roland-Garros</span>
+                    </div>
+                    <p class="text-slate-400 mb-4 text-lg leading-relaxed max-w-3xl">Gestion de l'expérience d'un public international haut de gamme.</p>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-ugc-blue/5 border border-ugc-blue/20 rounded-full text-xs text-ugc-blue font-bold uppercase tracking-wider group-hover:bg-ugc-blue/10 transition-colors">
+                        <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                        Expérience spectateur & Image de marque
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="reveal-section relative pl-12 md:pl-16 group cursor-default">
+                    <div class="absolute -left-[6px] top-2.5 w-3 h-3 rounded-full bg-[#050914] border-2 border-ugc-blue group-hover:scale-150 group-hover:bg-ugc-blue transition-all duration-300 shadow-[0_0_10px_rgba(0,174,239,0.5)]"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-3 mb-3">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-ugc-blue transition-colors">Opérations Logistiques</h3>
+                        <span class="text-slate-500 font-medium text-sm hidden sm:inline">•</span>
+                        <span class="text-slate-400 text-base font-medium uppercase tracking-wide">Aviapartner</span>
+                    </div>
+                    <p class="text-slate-400 mb-4 text-lg leading-relaxed max-w-3xl">Respect de protocoles stricts en environnement contraint.</p>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-ugc-blue/5 border border-ugc-blue/20 rounded-full text-xs text-ugc-blue font-bold uppercase tracking-wider group-hover:bg-ugc-blue/10 transition-colors">
+                        <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                        Organisation & Efficacité opérationnelle
+                    </div>
+                </div>
+
+                <!-- Exp 3 -->
+                <div class="reveal-section relative pl-12 md:pl-16 group cursor-default">
+                    <div class="absolute -left-[6px] top-2.5 w-3 h-3 rounded-full bg-[#050914] border-2 border-ugc-blue group-hover:scale-150 group-hover:bg-ugc-blue transition-all duration-300 shadow-[0_0_10px_rgba(0,174,239,0.5)]"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-3 mb-3">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-ugc-blue transition-colors">Gestion administrative</h3>
+                        <span class="text-slate-500 font-medium text-sm hidden sm:inline">•</span>
+                        <span class="text-slate-400 text-base font-medium uppercase tracking-wide">AXA Assurance</span>
+                    </div>
+                    <p class="text-slate-400 mb-4 text-lg leading-relaxed max-w-3xl">Relation client, suivi rigoureux et compréhension des besoins.</p>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-ugc-blue/5 border border-ugc-blue/20 rounded-full text-xs text-ugc-blue font-bold uppercase tracking-wider group-hover:bg-ugc-blue/10 transition-colors">
+                        <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                        Relation client & Fidélisation
+                    </div>
+                </div>
+
+                <!-- Exp 4 -->
+                <div class="reveal-section relative pl-12 md:pl-16 group cursor-default">
+                    <div class="absolute -left-[6px] top-2.5 w-3 h-3 rounded-full bg-[#050914] border-2 border-ugc-blue group-hover:scale-150 group-hover:bg-ugc-blue transition-all duration-300 shadow-[0_0_10px_rgba(0,174,239,0.5)]"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-3 mb-3">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-ugc-blue transition-colors">Assistant CEO (Stage)</h3>
+                        <span class="text-slate-500 font-medium text-sm hidden sm:inline">•</span>
+                        <span class="text-slate-400 text-base font-medium uppercase tracking-wide">LeFrenchWay</span>
+                    </div>
+                    <p class="text-slate-400 mb-4 text-lg leading-relaxed max-w-3xl">Immersion stratégique, vision business et prise de recul.</p>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-ugc-blue/5 border border-ugc-blue/20 rounded-full text-xs text-ugc-blue font-bold uppercase tracking-wider group-hover:bg-ugc-blue/10 transition-colors">
+                        <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                        Compréhension globale des enjeux
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="py-32 px-6 bg-[#080d1c] border-t border-white/5 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-ugc-blue/10 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal-section">
+            <div class="inline-flex items-center gap-3 px-5 py-2.5 bg-ugc-blue/10 border border-ugc-blue/20 rounded-full text-ugc-blue font-bold text-sm uppercase tracking-wider mb-10">
+                <span class="w-2.5 h-2.5 bg-ugc-blue rounded-full animate-pulse"></span>
+                Disponible Rentrée 2026
+            </div>
+
+            <h2 class="text-4xl md:text-7xl font-black text-white mb-8 leading-none">
+                PRÊT À REJOINDRE L'ÉQUIPE
+            </h2>
+            <p class="text-xl text-slate-400 mb-16 max-w-3xl mx-auto leading-relaxed">
+                Je suis très motivé à l'idée d'échanger avec vous sur la manière dont je pourrais m'investir au sein de vos équipes marketing.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 flex-wrap">
+                <!-- Copy Email Btn -->
+                <div class="magnetic-btn inline-block">
+                    <button id="copyEmailBtn" class="group relative flex items-center justify-between w-full md:w-auto min-w-[320px] px-8 py-5 bg-ugc-blue text-white font-medium rounded-2xl hover:bg-[#009bd5] transition-all shadow-2xl shadow-ugc-blue/20 active:scale-95">
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                            <span class="text-base font-bold">cesar.maunoury04@em-normandie.fr</span>
+                        </div>
+                        <div class="pl-6 border-l border-white/20 ml-6">
+                            <i id="copyIcon" data-lucide="copy" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                            <i id="checkIcon" data-lucide="check" class="w-5 h-5 hidden"></i>
+                        </div>
+                        <div id="copyFeedback" class="absolute -top-12 left-1/2 -translate-x-1/2 bg-white text-[#050914] text-sm font-bold px-4 py-2 rounded-lg shadow-xl hidden">
+                            Copié !
+                        </div>
+                    </button>
+                </div>
+
+                <!-- LinkedIn Btn -->
+                <div class="magnetic-btn inline-block">
+                    <a href="https://linkedin.com" target="_blank" class="flex items-center justify-center gap-3 w-full md:w-auto min-w-[180px] px-8 py-5 bg-[#0f1629] text-white border border-slate-700 rounded-2xl hover:border-ugc-blue hover:text-ugc-blue transition-all font-bold text-lg">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+
+                <!-- CV Btn -->
+                <div class="magnetic-btn inline-block">
+                    <a href="https://drive.google.com/file/d/1hv53PKom3k2PqgFXuF9icMikYmw6fzCd/view?usp=drive_link" target="_blank" class="flex items-center justify-center gap-3 w-full md:w-auto min-w-[180px] px-8 py-5 bg-[#0f1629] text-white border border-slate-700 rounded-2xl hover:border-ugc-blue hover:text-ugc-blue transition-all font-bold text-lg">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                        <span>Mon CV</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-24 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-sm text-slate-600 uppercase tracking-widest font-medium">
+                <span>César Maunoury © 2026</span>
+                <span class="flex items-center gap-2 mt-4 md:mt-0">
+                    Fait avec <i data-lucide="heart" class="text-ugc-blue fill-current w-4 h-4"></i> pour le Cinéma
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // 1. Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            const scrollPercentRounded = Math.round(scrollPercent * 100);
+            document.getElementById('scroll-progress').style.width = scrollPercentRounded + '%';
+
+            // Navbar background logic
+            const navbar = document.getElementById('navbar');
+            if (scrollTop > 50) {
+                navbar.classList.add('bg-[#050914]/90', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-8');
+            } else {
+                navbar.classList.remove('bg-[#050914]/90', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-8');
+            }
+        });
+
+        // 2. Reveal Sections on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-section').forEach((el) => observer.observe(el));
+
+        // 3. Tilt Card Effect
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                
+                const tiltX = (0.5 - y) * 10;
+                const tiltY = (x - 0.5) * 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+                card.style.boxShadow = `${-tiltY * 2}px ${tiltX * 2}px 30px rgba(0, 174, 239, 0.1)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                card.style.boxShadow = 'none';
+            });
+        });
+
+        // 4. Magnetic Buttons
+        document.querySelectorAll('.magnetic-btn').forEach((btnWrapper) => {
+            const btn = btnWrapper.querySelector('a, button');
+            if(!btn) return;
+
+            btnWrapper.addEventListener('mousemove', (e) => {
+                const rect = btnWrapper.getBoundingClientRect();
+                const x = (e.clientX - (rect.left + rect.width / 2)) * 0.3;
+                const y = (e.clientY - (rect.top + rect.height / 2)) * 0.3;
+                
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            btnWrapper.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // 5. Copy Email Logic
+        const copyBtn = document.getElementById('copyEmailBtn');
+        const copyIcon = document.getElementById('copyIcon');
+        const checkIcon = document.getElementById('checkIcon');
+        const feedback = document.getElementById('copyFeedback');
+
+        copyBtn.addEventListener('click', () => {
+            const email = "cesar.maunoury04@em-normandie.fr";
+            
+            // Fallback copy method
+            const textArea = document.createElement("textarea");
+            textArea.value = email;
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                // Success UI update
+                copyIcon.classList.add('hidden');
+                checkIcon.classList.remove('hidden');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('animate-fade-in-up');
+
+                setTimeout(() => {
+                    copyIcon.classList.remove('hidden');
+                    checkIcon.classList.add('hidden');
+                    feedback.classList.add('hidden');
+                }, 2000);
+            } catch (err) {
+                console.error('Erreur copie', err);
+            }
+            document.body.removeChild(textArea);
+        });
+    </script>
+</body>
+</html>
